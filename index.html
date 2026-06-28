@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nitish</title>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #fff;
+      color: #000;
+      font-family: 'Times New Roman', Times, serif;
+      min-height: 100vh;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 120px;
+    }
+
+    h1 {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 2.6rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .photo {
+      width: 470px;
+      max-width: 90vw;
+      filter: sepia(0.45) saturate(0.7) brightness(1.05);
+      display: block;
+    }
+
+    .clock {
+      margin-top: 14px;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: #222;
+    }
+
+    .links {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .links a {
+      color: #0000cc;
+      text-decoration: underline;
+    }
+    .links a:visited { color: #551a8b; }
+    .links span { color: #555; margin: 0 2px; }
+
+    .address {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      text-align: right;
+      font-size: 0.72rem;
+      font-family: 'Times New Roman', Times, serif;
+      color: #333;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main">
+    <h1>[NITISH]</h1>
+
+    <!-- Vintage-style placeholder image (a simple sepia rectangle) -->
+    <svg class="photo" viewBox="0 0 470 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e8d8c0"/>
+          <stop offset="100%" stop-color="#c8b89a"/>
+        </linearGradient>
+        <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ddd0bc"/>
+          <stop offset="100%" stop-color="#c8baa8"/>
+        </linearGradient>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feBlend in="SourceGraphic" mode="multiply" result="blend"/>
+          <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+        </filter>
+      </defs>
+      <!-- sky -->
+      <rect width="470" height="280" fill="url(#sky)"/>
+      <!-- ground/snow -->
+      <rect y="200" width="470" height="80" fill="url(#snow)"/>
+      <!-- building body -->
+      <rect x="60" y="110" width="340" height="100" fill="#8a7a6a"/>
+      <!-- building top floor -->
+      <rect x="80" y="80" width="180" height="40" fill="#9a8a78"/>
+      <!-- windows row -->
+      <rect x="130" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <rect x="158" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <rect x="186" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <rect x="214" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <rect x="242" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <rect x="270" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <rect x="298" y="125" width="18" height="50" fill="#6a5a4a" opacity="0.6"/>
+      <!-- snow pile -->
+      <ellipse cx="200" cy="205" rx="55" ry="18" fill="#c8bbb0"/>
+      <!-- lamp post -->
+      <rect x="310" y="165" width="3" height="45" fill="#5a4a3a"/>
+      <rect x="305" y="162" width="13" height="4" fill="#5a4a3a"/>
+      <!-- tree bare -->
+      <line x1="420" y1="100" x2="420" y2="165" stroke="#6a5a4a" stroke-width="3"/>
+      <line x1="420" y1="115" x2="405" y2="100" stroke="#6a5a4a" stroke-width="1.5"/>
+      <line x1="420" y1="125" x2="435" y2="110" stroke="#6a5a4a" stroke-width="1.5"/>
+      <line x1="420" y1="135" x2="408" y2="122" stroke="#6a5a4a" stroke-width="1"/>
+      <!-- vignette overlay -->
+      <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+        <stop offset="60%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(100,80,60,0.35)"/>
+      </radialGradient>
+      <rect width="470" height="280" fill="url(#vig)"/>
+      <!-- grain texture -->
+      <rect width="470" height="280" fill="transparent" filter="url(#grain)" opacity="0.08"/>
+      <!-- pink-purple tint like original -->
+      <rect width="470" height="280" fill="rgba(180,160,200,0.18)"/>
+    </svg>
+
+    <p class="clock" id="clock">TIME IN DELHI — <span id="time"></span></p>
+
+    <p class="links">
+      <a href="#">about</a><span>//</span>
+      <a href="#">blog</a><span>//</span>
+      <a href="#">youtube</a><span>//</span>
+      <a href="#">github</a><span>//</span>
+      <a href="#">imdb</a>
+    </p>
+  </div>
+
+  <div class="address">
+    nitishnk2007[at]google.com<br>
+    New Delhi<br>
+    India
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+      const offset = -now.getTimezoneOffset() / 60;
+      const sign = offset >= 0 ? '+' : '';
+      document.getElementById('time').textContent =
+        `${h}:${m}:${s} GMT${sign}${offset}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
